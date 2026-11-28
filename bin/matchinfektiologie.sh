@@ -16,6 +16,10 @@ cd $scriptdir/..
 # building them. Override with GS_MATCH_XMX if a machine has more or less.
 : "${GS_MATCH_XMX:=54G}"
 
+# Hits are counted with 2 bits per stored k-mer, so the CSV files carry Chao's estimate of the
+# shared fraction and the evolutionary distance, with their confidence intervals, for the tax
+# ids of rank species and below (see Genestrip's SharedFraction.md).
+
 projects="hd-entero_n_other hd-enterobact2 hd-pseudomonas"
 
 if [ -z "$1" ]
@@ -34,6 +38,6 @@ do
 			*) execution=match ;;
 		esac
 		mvn exec:exec@$execution -Dfqmap=infektiologie.txt -Dname=$project -Dgoal=$goal \
-			-Dgs.match.xmx=$GS_MATCH_XMX
+			-Dgs.match.xmx=$GS_MATCH_XMX -Dgs.match.hitbits=2
 	done
 done

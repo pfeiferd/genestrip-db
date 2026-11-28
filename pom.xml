@@ -18,6 +18,11 @@
 		<!-- Heap of the executions 'match' and 'ftmatch'; e.g. -Dgs.match.xmx=54G for the
 		     hd databases (see 'bin/matchinfektiologie.sh'). -->
 		<gs.match.xmx>32G</gs.match.xmx>
+		<!-- Bits per stored k-mer for counting hits in 'match' and 'ftmatch': 1 is Genestrip's
+		     default, 2 adds Chao's estimate of the shared fraction and evolutionary distance
+		     (see Genestrip's SharedFraction.md). Passed via '-C', so it overrides a value from a
+		     project's config.properties. -->
+		<gs.match.hitbits>1</gs.match.hitbits>
 	</properties>
 	
 	<name>genestrip-db</name>
@@ -135,6 +140,8 @@
 								<argument>${gs.project.fqmap}</argument>
 								<argument>${gs.project.name}</argument>
 								<argument>${gs.project.goal}</argument>
+								<argument>-C</argument>
+								<argument>kmerHitCounterBits=${gs.match.hitbits}</argument>
 							</arguments>
 						</configuration>
 					</execution>
@@ -160,6 +167,8 @@
 								<argument>${gs.project.fqmap}</argument>
 								<argument>${gs.project.name}</argument>
 								<argument>${gs.project.goal}</argument>
+								<argument>-C</argument>
+								<argument>kmerHitCounterBits=${gs.match.hitbits}</argument>
 							</arguments>
 						</configuration>
 					</execution>

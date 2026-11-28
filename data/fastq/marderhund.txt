@@ -1,0 +1,28 @@
+# Marderhund: 24 Barcodes, je eine Ergebnisdatei <project>_imatch_marderhund_barcodeNN.csv.
+# Pro Barcode alle fastq_pass-Dateien der zwei Laeufe (261105, 261109), aus Marderhund/Fusionierte_Dateien.
+# Barcodes 01-09 enthalten nur 8-72 KB (wohl unbelegt); die Daten liegen in 10-24.
+# Der Ordner darf kein Leerzeichen enthalten, da Genestrip die Zeilen am Leerzeichen trennt.
+marderhund_barcode01 Marderhund/Fusionierte_Dateien/barcode01/*.fastq.gz
+marderhund_barcode02 Marderhund/Fusionierte_Dateien/barcode02/*.fastq.gz
+marderhund_barcode03 Marderhund/Fusionierte_Dateien/barcode03/*.fastq.gz
+marderhund_barcode04 Marderhund/Fusionierte_Dateien/barcode04/*.fastq.gz
+marderhund_barcode05 Marderhund/Fusionierte_Dateien/barcode05/*.fastq.gz
+marderhund_barcode06 Marderhund/Fusionierte_Dateien/barcode06/*.fastq.gz
+marderhund_barcode07 Marderhund/Fusionierte_Dateien/barcode07/*.fastq.gz
+marderhund_barcode08 Marderhund/Fusionierte_Dateien/barcode08/*.fastq.gz
+marderhund_barcode09 Marderhund/Fusionierte_Dateien/barcode09/*.fastq.gz
+marderhund_barcode10 Marderhund/Fusionierte_Dateien/barcode10/*.fastq.gz
+marderhund_barcode11 Marderhund/Fusionierte_Dateien/barcode11/*.fastq.gz
+marderhund_barcode12 Marderhund/Fusionierte_Dateien/barcode12/*.fastq.gz
+marderhund_barcode13 Marderhund/Fusionierte_Dateien/barcode13/*.fastq.gz
+marderhund_barcode14 Marderhund/Fusionierte_Dateien/barcode14/*.fastq.gz
+marderhund_barcode15 Marderhund/Fusionierte_Dateien/barcode15/*.fastq.gz
+marderhund_barcode16 Marderhund/Fusionierte_Dateien/barcode16/*.fastq.gz
+marderhund_barcode17 Marderhund/Fusionierte_Dateien/barcode17/*.fastq.gz
+marderhund_barcode18 Marderhund/Fusionierte_Dateien/barcode18/*.fastq.gz
+marderhund_barcode19 Marderhund/Fusionierte_Dateien/barcode19/*.fastq.gz
+marderhund_barcode20 Marderhund/Fusionierte_Dateien/barcode20/*.fastq.gz
+marderhund_barcode21 Marderhund/Fusionierte_Dateien/barcode21/*.fastq.gz
+marderhund_barcode22 Marderhund/Fusionierte_Dateien/barcode22/*.fastq.gz
+marderhund_barcode23 Marderhund/Fusionierte_Dateien/barcode23/*.fastq.gz
+marderhund_barcode24 Marderhund/Fusionierte_Dateien/barcode24/*.fastq.gz
