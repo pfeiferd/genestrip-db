@@ -15,6 +15,9 @@
 		     'bin/cleardb.sh' overrides this property directly. -->
 		<gs.project.target>cleanall</gs.project.target>
 		<gs.project.fqmap>${fqmap}</gs.project.fqmap>
+		<!-- Heap of the executions 'match' and 'ftmatch'; e.g. -Dgs.match.xmx=54G for the
+		     hd databases (see 'bin/matchinfektiologie.sh'). -->
+		<gs.match.xmx>32G</gs.match.xmx>
 	</properties>
 	
 	<name>genestrip-db</name>
@@ -122,10 +125,37 @@
 							<includeProjectDependencies>true</includeProjectDependencies>
 							<includePluginDependencies>true</includePluginDependencies>
 							<arguments>
-								<argument>-Xmx24G</argument>
+								<argument>-Xmx${gs.match.xmx}</argument>
+								<!-- As for 'db': no humongous regions under ParallelGC. -->
+								<argument>-XX:+UseParallelGC</argument>
 								<argument>-classpath</argument>
 								<classpath />
 								<argument>org.metagene.genestrip.Main</argument>
+								<argument>-m</argument>
+								<argument>${gs.project.fqmap}</argument>
+								<argument>${gs.project.name}</argument>
+								<argument>${gs.project.goal}</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<!-- As 'match', but via FinerTreeMain, which knows the FT goals such as
+						     'ftmatch' along with Genestrip's own. -->
+						<id>ftmatch</id>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>java</executable>
+							<includeProjectDependencies>true</includeProjectDependencies>
+							<includePluginDependencies>true</includePluginDependencies>
+							<arguments>
+								<argument>-Xmx${gs.match.xmx}</argument>
+								<!-- As for 'db': no humongous regions under ParallelGC. -->
+								<argument>-XX:+UseParallelGC</argument>
+								<argument>-classpath</argument>
+								<classpath />
+								<argument>org.metagene.genestrip.finertree.FinerTreeMain</argument>
 								<argument>-m</argument>
 								<argument>${gs.project.fqmap}</argument>
 								<argument>${gs.project.name}</argument>

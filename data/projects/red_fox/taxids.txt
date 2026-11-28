@@ -1,0 +1,3 @@
+# Vulpes vulpes (red fox). Split off from the project racoon_dog, as the two genomes of
+# 2.4 Gbp each would be too many k-mers for one database.
+9627

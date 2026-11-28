@@ -89,6 +89,14 @@ The script `bin/matchticks.sh` [runs the Genestrip goal `match`](https://github.
 To do so, the fastq files will be [streamed](https://github.com/pfeiferd/genestrip/blob/master/README.md#reading-streaming-and-downloading-fastq-files) from the corresponding [NCBI server](https://www.be-md.ncbi.nlm.nih.gov).
 As expected, Genestrip finds DNA from borrelia and other tick-borne infections accordingly.
 
+## Matching your own fastq files
+
+`sh bin/match.sh <project> <fastq map> [<goal> ...]` matches the fastq files of a [mapping file](https://github.com/pfeiferd/genestrip/blob/master/README.md#usage-and-goals)
+against the databases of a project, by default with the goals `match` and `ftmatch`, e.g. `sh bin/match.sh tick-borne zecken.txt`.
+A mapping file given without a path is looked for in `data/projects/<project>/fastq` and then in `data/fastq`.
+`sh bin/matchinfektiologie.sh` does so for `data/fastq/infektiologie.txt` and the `hd-` databases, with a heap of 54G
+(`GS_MATCH_XMX` overrides it). The heap of both executions is the Maven property `gs.match.xmx`, 24G by default.
+
 ## Downloading the ready-made databases
 
 If you don't want to generate them yourself, the databases and indexes can also be [downloaded from genestrip.it.hs-heilbronn.de](https://genestrip.it.hs-heilbronn.de/files/data).
