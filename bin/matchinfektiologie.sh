@@ -6,9 +6,14 @@ scriptdir=$(dirname "$0")
 cd $scriptdir/..
 
 # Matches the samples of data/fastq/infektiologie.txt (data/fastq/InfektiologieHD) against
-# the hd databases, by default with the goals 'match' and 'ftmatch'. Each sample gives a CSV
-# file of its own under data/projects/<project>/csv. hd-pseudomonas comes last, as the
-# largest: the others are done should it fail.
+# the hd databases, by default with the goals 'match', 'ftmatch', 'gdmatch' and 'gdftmatch'.
+# Each sample gives a CSV file of its own under data/projects/<project>/csv. hd-pseudomonas
+# comes last, as the largest: the others are done should it fail.
+#
+# 'gdmatch' and 'gdftmatch' write the CSV file of 'match' or 'ftmatch' with one more column,
+# 'genome distribution': per data node, the reads per part of its genome. They need the
+# positions of 'gddb' or 'gdftdb' in the database file; a database without them gets them
+# first, which reads all its genomes twice.
 #
 # Usage: sh bin/matchinfektiologie.sh [<goal> ...]
 #
@@ -24,7 +29,7 @@ projects="hd-entero_n_other hd-enterobact2 hd-pseudomonas"
 
 if [ -z "$1" ]
   then
-	goals="match ftmatch"
+	goals="match ftmatch gdmatch gdftmatch"
   else
 	goals="$@"
 fi
@@ -34,6 +39,7 @@ do
 	for goal in $goals
 	do
 		case "$goal" in
+			gd*) execution=gdmatch ;;
 			ft*) execution=ftmatch ;;
 			*) execution=match ;;
 		esac

@@ -8,7 +8,10 @@ cd $scriptdir/..
 # By default each project is made with 'ftgenall' (the k-mer matching database, the
 # filtering database and the FT database) followed by the SVG taxonomy trees of the
 # database contents: 'svgtaxtree' for the plain and 'ftsvgtaxtree' for the FT database.
-# Goals given as arguments replace the whole list.
+# Goals given as arguments replace the whole list. The goals of gdist, 'gddb' and 'gdftdb',
+# add the positions for 'gdmatch' and 'gdftmatch' to the database files; they read all
+# genomes twice and are therefore not in the default list, e.g.
+#   sh bin/makedbs.sh gddb gdftdb
 if [ -z "$1" ]
   then
 	goals="ftgenall svgtaxtree ftsvgtaxtree"
@@ -20,7 +23,11 @@ fi
 makedb() {
 	for goal in $goals
 	do
-		mvn exec:exec@db -Dname=$1 -Dgoal=$goal
+		case "$goal" in
+			gd*) execution=gd ;;
+			*) execution=db ;;
+		esac
+		mvn exec:exec@$execution -Dname=$1 -Dgoal=$goal
 	done
 }
 

@@ -70,6 +70,13 @@
 			<artifactId>ft</artifactId>
 			<version>${genestrip.version}</version>
 		</dependency>
+		<!-- The goals of gdist (gddb, gdftdb, gdmatch, gdftmatch): where in their genomes the k-mers
+		     of the classified reads lie. -->
+		<dependency>
+			<groupId>org.genestrip</groupId>
+			<artifactId>gdist</artifactId>
+			<version>${genestrip.version}</version>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
@@ -163,6 +170,55 @@
 								<argument>-classpath</argument>
 								<classpath />
 								<argument>org.metagene.genestrip.finertree.FinerTreeMain</argument>
+								<argument>-m</argument>
+								<argument>${gs.project.fqmap}</argument>
+								<argument>${gs.project.name}</argument>
+								<argument>${gs.project.goal}</argument>
+								<argument>-C</argument>
+								<argument>kmerHitCounterBits=${gs.match.hitbits}</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<!-- As 'db', but via GDistMain, which knows the gdist goals such as 'gddb' and
+						     'gdftdb' along with those of FT and Genestrip. -->
+						<id>gd</id>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>java</executable>
+							<includeProjectDependencies>true</includeProjectDependencies>
+							<includePluginDependencies>true</includePluginDependencies>
+							<arguments>
+								<argument>-Xmx54G</argument>
+								<!-- As for 'db': no humongous regions under ParallelGC. -->
+								<argument>-XX:+UseParallelGC</argument>
+								<argument>-classpath</argument>
+								<classpath />
+								<argument>org.metagene.genestrip.gdist.GDistMain</argument>
+								<argument>${gs.project.name}</argument>
+								<argument>${gs.project.goal}</argument>
+							</arguments>
+						</configuration>
+					</execution>
+					<execution>
+						<!-- As 'ftmatch', but via GDistMain, for 'gdmatch' and 'gdftmatch'. -->
+						<id>gdmatch</id>
+						<goals>
+							<goal>exec</goal>
+						</goals>
+						<configuration>
+							<executable>java</executable>
+							<includeProjectDependencies>true</includeProjectDependencies>
+							<includePluginDependencies>true</includePluginDependencies>
+							<arguments>
+								<argument>-Xmx${gs.match.xmx}</argument>
+								<!-- As for 'db': no humongous regions under ParallelGC. -->
+								<argument>-XX:+UseParallelGC</argument>
+								<argument>-classpath</argument>
+								<classpath />
+								<argument>org.metagene.genestrip.gdist.GDistMain</argument>
 								<argument>-m</argument>
 								<argument>${gs.project.fqmap}</argument>
 								<argument>${gs.project.name}</argument>

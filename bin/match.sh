@@ -39,6 +39,7 @@ fi
 for goal in $goals
 do
 	case "$goal" in
+		gd*) execution=gdmatch ;;
 		ft*) execution=ftmatch ;;
 		*) execution=match ;;
 	esac

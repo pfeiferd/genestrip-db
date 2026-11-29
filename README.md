@@ -95,7 +95,11 @@ As expected, Genestrip finds DNA from borrelia and other tick-borne infections a
 against the databases of a project, by default with the goals `match` and `ftmatch`, e.g. `sh bin/match.sh tick-borne zecken.txt`.
 A mapping file given without a path is looked for in `data/projects/<project>/fastq` and then in `data/fastq`.
 `sh bin/matchinfektiologie.sh` does so for `data/fastq/infektiologie.txt` and the `hd-` databases, with a heap of 54G
-(`GS_MATCH_XMX` overrides it). The heap of both executions is the Maven property `gs.match.xmx`, 24G by default.
+(`GS_MATCH_XMX` overrides it), by default with `match`, `ftmatch`, `gdmatch` and `gdftmatch`. The heap of the match executions is the Maven property `gs.match.xmx`, 32G by default.
+
+`gdmatch` and `gdftmatch` (Genestrip's module `gdist`) add the column `genome distribution` to the CSV file: per data node, the reads per part of its genome.
+They need the positions of `gddb` or `gdftdb` in the database file and add them themselves where missing; this reads all genomes of the database twice.
+To add them while making the databases, run e.g. `sh bin/makedbs.sh gddb gdftdb`.
 
 ## Downloading the ready-made databases
 
