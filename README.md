@@ -21,9 +21,10 @@ Each project yields two databases. `<project>_db.zip` is the Genestrip database,
 taxonomy refined below the genus rank by [Genestrip-FT](https://github.com/pfeiferd/genestrip/blob/master/ft/README.md), which raises
 the accuracy of a `match` under that rank. The script asks for the goals
 [`ftgenall`](https://github.com/pfeiferd/genestrip/blob/master/ft/Goals.md),
+[`gddb`, `gdftdb`](https://github.com/pfeiferd/genestrip/tree/master/gdist),
 [`svgtaxtree`](https://github.com/pfeiferd/genestrip/blob/master/Goals.md) and
-[`ftsvgtaxtree`](https://github.com/pfeiferd/genestrip/blob/master/ft/Goals.md) and thereby generates both databases and both tree
-images of a project in one run; other goals may be passed as arguments, e.g. `sh bin/makedbs.sh genall` for the plain databases alone.
+[`ftsvgtaxtree`](https://github.com/pfeiferd/genestrip/blob/master/ft/Goals.md) and thereby generates both databases, with the genome
+positions of their *k*-mers for `gdmatch` and `gdftmatch`, and both tree images of a project in one run; other goals may be passed as arguments, e.g. `sh bin/makedbs.sh genall` for the plain databases alone.
 The refinement step also writes the *k*-mer index `<project>_storekmerindex.ser.gz` and adds to the time, the memory and the disk space
 the generation takes.
 
@@ -98,8 +99,7 @@ A mapping file given without a path is looked for in `data/projects/<project>/fa
 (`GS_MATCH_XMX` overrides it), by default with `match`, `ftmatch`, `gdmatch` and `gdftmatch`. The heap of the match executions is the Maven property `gs.match.xmx`, 32G by default.
 
 `gdmatch` and `gdftmatch` (Genestrip's module `gdist`) add the column `genome distribution` to the CSV file: per data node, the reads per part of its genome.
-They need the positions of `gddb` or `gdftdb` in the database file and add them themselves where missing; this reads all genomes of the database twice.
-To add them while making the databases, run e.g. `sh bin/makedbs.sh gddb gdftdb`.
+They need the positions of `gddb` or `gdftdb` in the database file, which `bin/makedbs.sh` adds by default; where they are missing, they add them themselves, which reads all genomes of the database twice.
 
 ## Downloading the ready-made databases
 
