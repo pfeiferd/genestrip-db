@@ -21,7 +21,7 @@ Each project yields two databases. `<project>_db.zip` is the Genestrip database,
 taxonomy refined below the genus rank by [Genestrip-FT](https://github.com/pfeiferd/genestrip/blob/master/ft/README.md), which raises
 the accuracy of a `match` under that rank. The script asks for the goals
 [`ftgenall`](https://github.com/pfeiferd/genestrip/blob/master/ft/Goals.md),
-[`gddb`, `gdftdb`](https://github.com/pfeiferd/genestrip/tree/master/gdist),
+[`gddb`, `gdftdb`](https://github.com/pfeiferd/genestrip/blob/master/gdist/Goals.md),
 [`svgtaxtree`](https://github.com/pfeiferd/genestrip/blob/master/Goals.md) and
 [`ftsvgtaxtree`](https://github.com/pfeiferd/genestrip/blob/master/ft/Goals.md) and thereby generates both databases, with the genome
 positions of their *k*-mers for `gdmatch` and `gdftmatch`, and both tree images of a project in one run; other goals may be passed as arguments, e.g. `sh bin/makedbs.sh genall` for the plain databases alone.

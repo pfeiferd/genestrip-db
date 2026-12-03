@@ -18,7 +18,7 @@ cd $scriptdir/..
 # the numbers of k-mers from the temporary databases first.
 if [ -z "$1" ]
   then
-	goals="ftgenall svgtaxtree ftsvgtaxtree"
+	goals="genall svgtaxtree"
   else
 	goals="$@"
 fi
