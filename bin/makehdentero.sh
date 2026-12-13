@@ -8,7 +8,7 @@ cd $scriptdir/..
 # Makes the three variants of the hd-entero_n_other database, which differ only in their
 # config.properties:
 #   hd-entero_n_other       only the genomes NCBI marks as reference genome
-#   hd-entero_n_other_deep  at most 50 genomes per species, the reference genome first
+#   hd-entero_n_other_deep  at most 50 genomes per species: the reference genome, then complete genomes, then drafts
 #   hd-entero_n_other_all   all complete genomes of the RefSeq, plus each species' reference genome
 # By default each variant is made with 'ftgenall' (the k-mer matching database, the filtering
 # database and the FT database), 'dbinfo' and 'ftdbinfo', then 'gddb' and 'gdftdb', which add
