@@ -19,7 +19,7 @@ projects="racoon_dog red_fox"
 
 if [ -z "$1" ]
   then
-	goals="match ftmatch"
+	goals="match"
   else
 	goals="$@"
 fi
