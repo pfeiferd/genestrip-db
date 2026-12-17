@@ -1,7 +1,9 @@
-# InfektiologieHD: 83 Illumina-Proben, je eine Ergebnisdatei <project>_imatch_<Probe>.csv.
+# InfektiologieHD: 86 Illumina-Proben, je eine Ergebnisdatei <project>_imatch_<Probe>.csv.
 # Pro Probe R1 und R2 zusammen; nur eine der beiden Dateien liegt vor bei KE12894 und KE12914 (R1) sowie KE12897 und KE12900 (R2).
 BK48940 InfektiologieHD/BK48940_*.fastq.gz
 BK48952 InfektiologieHD/BK48952_*.fastq.gz
+KE11837 InfektiologieHD/KE11837_*.fastq.gz
+KE12757 InfektiologieHD/KE12757_*.fastq.gz
 KE12825 InfektiologieHD/KE12825_*.fastq.gz
 KE12890 InfektiologieHD/KE12890_*.fastq.gz
 KE12892 InfektiologieHD/KE12892_*.fastq.gz
@@ -38,6 +40,7 @@ KE12949 InfektiologieHD/KE12949_*.fastq.gz
 KE12952 InfektiologieHD/KE12952_*.fastq.gz
 KE12957 InfektiologieHD/KE12957_*.fastq.gz
 KE12960 InfektiologieHD/KE12960_*.fastq.gz
+KE9957 InfektiologieHD/KE9957_*.fastq.gz
 MR4407 InfektiologieHD/MR4407_*.fastq.gz
 MR4408 InfektiologieHD/MR4408_*.fastq.gz
 MR4410 InfektiologieHD/MR4410_*.fastq.gz
