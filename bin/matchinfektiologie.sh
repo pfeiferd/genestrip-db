@@ -25,7 +25,7 @@ cd $scriptdir/..
 # shared fraction and the evolutionary distance, with their confidence intervals, for the tax
 # ids of rank species and below (see Genestrip's SharedFraction.md).
 
-projects="hd-entero_n_other hd-enterobact2 hd-pseudomonas"
+projects="hd-entero_n_other  hd-entero_n_other_deep hd-entero_n_other_all hd-enterobact2 hd-pseudomonas"
 
 if [ -z "$1" ]
   then
